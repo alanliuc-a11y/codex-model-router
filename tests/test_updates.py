@@ -227,6 +227,19 @@ class Updates(unittest.TestCase):
         self.assertEqual(manifest["profile"], "model-router")
         router.verify_package(target, manifest)
 
+    def test_legacy_repository_install_can_migrate_to_new_origin(self):
+        self.manifest["repository"] = router.LEGACY_REPO
+        router.write_json(self.install / "version.json", self.manifest)
+        payload = self.archive()
+        with patch.object(router, "latest_release", return_value=self.release()), patch.object(router, "fetch", return_value=payload) as fetch:
+            result = router.update(self.install, self.home, confirm=True)
+        self.assertEqual(router.load_package(self.install)["repository"], router.REPO)
+        self.assertEqual(result["profile"], self.profile)
+        self.assertEqual(router.read_json(Path(result["backup"]) / "previous/version.json")["repository"], router.LEGACY_REPO)
+        self.assertIn("/codex-model-router/zip/", fetch.call_args.args[0])
+        with self.assertRaises(router.UpdateError):
+            router.validate_manifest(self.manifest, self.profile, "1.2.0")
+
     def test_old_required_subset_accepts_new_packaged_pricing_resource(self):
         payload = self.archive()
         target = Path(self.temp.name) / "old-validator-new-resource"

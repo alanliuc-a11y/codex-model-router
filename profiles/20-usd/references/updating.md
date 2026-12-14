@@ -33,6 +33,18 @@ Optional hook context may add one fourth routing line in the routing response la
 
 Upgrade checks the stable release afresh, stages the active profile outside skills, verifies version/name/LF-normalized file hashes, backs up the old install and AGENTS.md/hooks.json, then replaces the package and managed global block. Preserve unrelated configuration and whether background reminders were enabled; never switch subscription tiers. Caught replacement failures restore the old install/config. A process/OS crash or failed restoration may require manual recovery. Keep backups outside skill discovery, never prune automatically.
 
-Modified package files, linked managed paths and Git installs require manual handling. Hashes detect damage, not a compromised repository. Legacy v1.1.0 needs a one-time installer upgrade; v1.2.1+ can use its updater to obtain v1.6.0. New instructions may need a fresh conversation/reload. Repository publication/testing never authorizes upgrading the maintainer's actual installation, its rules, hooks or client settings; use isolated homes until separately requested.
+Modified package files, linked managed paths and Git installs require manual handling. Hashes detect damage, not a compromised repository. Legacy v1.1.0 needs a one-time installer upgrade; installations from the former repository can use the migration below. New instructions may need a fresh conversation/reload. Repository publication/testing never authorizes upgrading the maintainer's actual installation, its rules, hooks or client settings; use isolated homes until separately requested.
 
 Official hooks: https://learn.chatgpt.com/docs/hooks . Default daily checking does not use this hook mechanism.
+
+## One-time migration after the repository rename
+
+The official address is https://github.com/alanliuc-a11y/codex-model-router. Earlier updater builds validate the exact former release URL and may reject GitHub's redirect. Their daily reminder can therefore be quiet.
+
+When the user explicitly requests an upgrade, read the installed version.json to determine the profile and actual Codex home. Download the fixed official [v1.7.0 archive](https://github.com/alanliuc-a11y/codex-model-router/archive/refs/tags/v1.7.0.zip) into a temporary directory outside active skills. Inspect the archive and extract to that isolated directory. Use the copy of `scripts/router-update.py` at the archive root:
+
+```text
+python scripts/router-update.py update --confirm --migrate-profile <installed-profile> --codex-home <actual-codex-home>
+```
+
+Use the existing Python runtime. The command verifies that the chosen installed manifest belongs to the previous repository, checks the current package before replacement, obtains the latest stable release from the canonical endpoint, and backs up the skill and configurations. Keep the installed profile. If the old package was locally modified, preserve it and handle its changes explicitly. Once migrated, the ordinary update commands use the new URL.

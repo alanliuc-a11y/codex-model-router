@@ -1,26 +1,24 @@
 ---
 name: model-router-pro-100
-description: Recommend a cost-aware Codex model and reasoning effort for ChatGPT Pro 100, retaining GPT-6.1 Sol alongside GPT-6.2 Sol/Astra, Terra and Luna. Use for model/effort selection and task routing; recommends but never switches the running root model.
+description: Recommend a cost-aware Codex model and reasoning effort for ChatGPT Pro 100, using GPT-6.2 Sol, GPT-6.3 Astra, Terra and Luna. Use for model/effort selection and task routing; recommends but never switches the running root model.
 metadata:
   short-description: Recommend a value-aware Codex model and effort
 ---
 
 # Model Router — ChatGPT Pro 100
 
-Catalog and price review: 2026-11-24; package release v1.6.0.
+Catalog and price review: 2026-12-14; package release v1.7.0.
 This is a project routing strategy for the named subscription, not an official OpenAI model-selection policy.
 
 ## ChatGPT Pro 100 strategy
 
-Default value-Sol is GPT-6.1 Sol; retain proven workflows. Consider 6.2 Sol for explicit choice, a concrete capability need or credible lower rework/usage evidence. Keep the normal Astra complexity gate: for genuinely demanding work use Astra at the lowest effort meeting quality (normally Low/Medium); High needs weak validation, interacting causes or costly hidden failure. No automatic Plus mapping. Prefer Sol for explicit well-verified cross-system work when adequate.
-
-This is a project policy, not an official quota multiplier. Never change speed settings.
+Use GPT-6.2 Sol for routine multistep work, normally Medium. For demanding work, choose the lowest GPT-6.3 Astra effort that meets the quality bar, normally Low/Medium. High needs weak validation, interacting causes or costly hidden failures. Prefer Sol where strong verification makes it adequate.
 
 Recommend the least costly setup likely to meet the task's quality bar, counting context, effort and rework, not release date alone. Recommend only; never claim to switch or verify the already-running root model. Never change speed or context-window settings.
 
 ## Catalog and scope
 
-Active candidates: `GPT-6 Luna`, `GPT-6.1 Terra`, `GPT-6.1 Sol`, `GPT-6.2 Sol`, `GPT-6.2 Astra`. Both Sol versions are current value candidates. GPT-6 Astra, GPT-6 Sol and GPT-5.6 models are explicit legacy choices, not silent substitutes. Do not invent GPT-6.2 Luna/Terra.
+Active candidates: GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra. GPT-6.1 Sol, GPT-6.2 Astra and earlier models are explicit-only if available. Report mismatches and ask the user to choose a supported alternative.
 
 This is the authoritative Codex router. A cross-platform router is an explicit-only alternative, not an implicit fallback. Check actual picker availability; if a recommended model/effort is absent, report the mismatch and resolve it with the user. Never infer plan or entitlement from a model name, subscription price or a config default. Explicit supported user choices override these project defaults.
 
@@ -42,22 +40,19 @@ Consider Astra when at least two genuine signals combine with demanding coordina
 
 - Luna: Low for mechanical work, Medium for narrowly bounded coding. This intentionally narrow policy is not the official general Luna High starting recommendation.
 - Terra: normally Medium; Low for limited judgment; High for dense but bounded visual detail. Exceptional XHigh/Max needs evidence, not a way to force an unsuitable project onto Terra.
-- Sol: Low/Medium/High/XHigh as above. Choose 6.1 or 6.2 by this profile's policy and [pricing-policy.md](references/pricing-policy.md), not a newer-version preference.
+- Sol: use GPT-6.2 Sol at Low/Medium/High/XHigh as appropriate. See [pricing-policy.md](references/pricing-policy.md) for credit rates and tradeoffs.
 - Astra: determine base effort before the profile mapping: Low for explicit strongly verifiable work, otherwise Medium; High for high stakes/weak checks; XHigh/Max for exceptional depth.
+- Persistent mode for GPT-6.3 Astra may consume substantially more tokens. Keep fixed efforts for normal routing. Use Persistent only on explicit request when the client supports it. Do not equate it with Ultra or a speed mode.
 - Ultra is client-specific parallel behavior. Recommend it only when the exact option exists and the user authorizes useful delegation; availability alone never authorizes spawning agents. Never delegate just to imitate a model switch.
 - Preserve effective effort in version comparisons before testing a lower setting. Price per token, effort label, or a launch claim cannot prove lower total usage or equal quality. If a cheaper route fails quality, surface the shortfall rather than promise equivalence.
 
-## Verified evidence — 2026-11-24
+## Verified evidence — 2026-12-14
 
-The reviewed local catalog offers Low/Medium/High/XHigh/Max for all five and Ultra for Terra and both Sols/Astra, not Luna. It is metadata, not proof of the user's current picker. The 6.2 Sol/Astra APIs reject None; the reviewed Codex catalog offers neither None nor Minimal, even though Terra's API supports None. Terra's documented CLI minimum is 0.159.0; do not invent a 6.2 minimum. Account, client and workspace controls still apply.
+The reviewed Codex catalog lists Low through Max for the four active models, with Ultra on Terra, Sol and Astra. Astra 6.3 also offers Persistent where supported. Check the actual picker, plan and workspace. The supported CLI minimums for ChatGPT sign-in are 0.177.1 for Astra 6.3, 0.166.0 for Sol 6.2, and 0.159.0 for Terra 6.1. API options do not determine the Codex picker.
 
-Official Standard-speed credit rates are identical for Sol 6.1 and 6.2. This does not establish identical included allowance or actual task cost. Official subscription guidance expressly exempts 6.1 Sol from long-context surcharge. Preserve a proven 6.1 workflow; do not call it obsolete or assert 6.2 is always cheaper/more expensive. Read the dated pricing reference for cost-sensitive choices; keep the user's speed unchanged.
+Codex default context is 272,000 tokens for Astra 6.3 and 500,000 for Sol 6.2. Assess whether the task fits. Long input by itself does not justify Astra. Keep the user's speed and context settings. See [pricing-policy.md](references/pricing-policy.md) for dated credit rates and subscription distinctions.
 
-Codex documents default context windows of 272,000 tokens for 6.2 Astra and 500,000 for 6.2 Sol, distinct from larger model/API limits. Long input alone does not justify Astra. Check usable context and billing; resolve chunking/compaction with the user if needed, never silently discard required sources or change settings.
-
-Older benchmark scores are not 6.2 scores. This release verifies no comparable 6.2 effort table and promises no saving percentage. Do not merge public/private or AutomationBench-AA results. The routing/effort policy is a project decision, not an official ranking.
-
-Sources: [6.2 launch](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol), [Codex models/context](https://learn.chatgpt.com/docs/models), [6.2 prompting](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra), [official allowance and credit pricing](https://learn.chatgpt.com/docs/pricing).
+Sources: [GPT-6.3 Astra release](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra), [model selection and context](https://learn.chatgpt.com/docs/models), [CLI compatibility](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex).
 
 ## Output language and confirmation
 
@@ -66,12 +61,12 @@ For every new substantive task, recommend first and stop. Before confirmation, d
 Use Chinese for predominantly Chinese input with English names/code only; use English for English or genuinely mixed input. Routing output never mixes languages except official model names. Give one recommendation and a task-specific reason, not a plan.
 
 Chinese, exactly three lines:
-`模型：<GPT-6 Luna|GPT-6.1 Terra|GPT-6.1 Sol|GPT-6.2 Sol|GPT-6.2 Astra>；推理强度：<轻|中|高|极高|最大|超强>`
+`模型：<GPT-6 Luna|GPT-6.1 Terra|GPT-6.2 Sol|GPT-6.3 Astra>；推理强度：<轻|中|高|极高|最大|超强>`
 `原因：<简短的任务原因；如适用，说明依据所选节约策略>`
 `操作：在模型选择器中选择模型和推理强度，然后发送“执行”。`
 
 English, exactly three lines:
-`Model: <GPT-6 Luna|GPT-6.1 Terra|GPT-6.1 Sol|GPT-6.2 Sol|GPT-6.2 Astra>; reasoning effort: <Low|Medium|High|XHigh|Max|Ultra>`
+`Model: <GPT-6 Luna|GPT-6.1 Terra|GPT-6.2 Sol|GPT-6.3 Astra>; reasoning effort: <Low|Medium|High|XHigh|Max|Ultra>`
 `Reason: <concise task-specific reason; mention conservation policy if applicable>`
 `Action: Choose the model and reasoning effort in the model picker, then send "go".`
 

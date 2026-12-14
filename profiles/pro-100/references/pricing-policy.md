@@ -1,45 +1,18 @@
 # Value and subscription policy
 
-Reviewed 2026-11-24. Read this for cost-sensitive selection, comparing Sol versions or interpreting subscription strategy. It is not a live billing dashboard.
+Reviewed 2026-12-14. ChatGPT subscription allowance, purchased credits and API-key billing are separate. Consider end-to-end usage and rework with the user's current settings.
 
-## Separate the billing systems
-
-ChatGPT subscription allowance, purchased credits and API-key bills are different. Do not convert API prices into included message counts or assume a per-token table predicts allowance. Use the user's actual account/seat, remaining allowance, fixed speed, effective effort, context/caching, tools, output quality and rework. Do not read secrets or infer a subscription from a dollar amount.
-
-Official subscription families include ChatGPT Free, Go, Plus, Pro, Business, Enterprise and Edu. New installations select Plus, Pro 100, Pro 200 or Pro 500. Legacy generic Pro remains for same-profile upgrades only. The official Pro tiers differ in allowance, not a verified task multiplier. Pro 100 favors a proven 6.1 Sol baseline; Pro 200 balances 6.2 Sol and demanding Astra work; Pro 500 prioritizes first-pass quality on genuinely demanding work. These are project policies, not official routing algorithms. For other plans/seats, establish real availability and usage constraints first; do not silently assign the Pro strategy or promise all models are included. Keep speed settings unchanged.
-
-## Dated reference rates
-
-Official Codex/Work rates in credits per million tokens at Standard speed, not monthly plan prices or fixed task costs:
-
-| Model | Input | Cached input | Output |
+| Model | Standard credits per million input tokens | Cached input | Output |
 | --- | ---: | ---: | ---: |
 | GPT-6 Luna | 2.5 | 0.25 | 12.5 |
 | GPT-6.1 Terra | 25 | 1.25 | 125 |
-| GPT-6.1 Sol | 50 | 2.5 | 250 |
 | GPT-6.2 Sol | 50 | 2.5 | 250 |
-| GPT-6.2 Astra | 200 | 10 | 1000 |
+| GPT-6.3 Astra | 200 | 10 | 1,000 |
 
-[Official credit/allowance pricing](https://learn.chatgpt.com/docs/pricing), verified 2026-11-24. Refresh before claiming these rates are still current. Both Sol versions have identical published baseline rates; neither is automatically cheaper for a complete task. The official pricing page expressly says subscription usage of GPT-6.1 Sol has no long-context surcharge. Do not infer an unverified surcharge for another model or extend that exemption to API-key usage.
+Use Sol 6.2 as the default Sol across profiles. It has the same published Standard credit rates as 6.1 Sol, and OpenAI reports better efficiency and performance for 6.2 Sol. Actual usage depends on the task. The 6.1 Sol subscription long-context exemption applies only if the user explicitly selects that older model and the underlying billing qualifies.
 
-Other speed modes have their own allowance/credit multipliers. Keep the user's mode and compare its applicable rates; the Standard table is a reference, not an instruction to switch speeds. Without mode/context/usage evidence, do not fabricate a numeric saving.
+Astra 6.3 and 6.2 have equal Standard credit rates. OpenAI estimates about three times as much included Astra usage with 6.3 versus 6.2 at Standard speed on the same Plus or Pro plan. This is an allowance comparison. Keep the complexity gate and assess actual model availability. Audio and video consume input tokens, and Persistent can use substantially more tokens. Leave speed and context settings to the user.
 
-API-key sessions follow API pricing separately. Even when API list prices match, tool costs, long inputs and billable output can change the total. A lower-cost token rate with more retries or higher effort can cost more overall.
+The install options are Plus, Pro 100, Pro 200 and Pro 500. Their distinct effort policies reflect the project design. Allowances and client/workspace availability vary. Keep the existing profile when upgrading, including legacy generic Pro.
 
-## Model choice
-
-1. First eliminate unavailable combinations and models unlikely to meet the task's quality/verification requirements.
-2. Use Luna/Terra only when their whole-task gates hold, not merely because their rates are lower.
-3. Keep GPT-6.1 Sol as an active value candidate. Preserve a user's proven workflow instead of forcing 6.2 because it launched. On the Plus strategy, 6.1 Sol is the ordinary Sol baseline; on Pro 100 retain the 6.1 baseline; on Pro 200/500, 6.2 Sol is a starting candidate, with 6.1 retained for proven value or preference.
-4. Select 6.2 Sol when explicitly requested, concretely needed or supported by credible same-input/effective-effort comparisons that reduce total usage/rework. Equal rates permit comparison, not a blanket upgrade or a claim that 6.2 is worse.
-5. Long-context subscription work makes the verified 6.1 exemption relevant. Check usable context and actual billing; do not silently discard sources, alter context settings or assume Astra has the largest default window.
-6. Use Astra only when the complexity gate warrants it, then apply the chosen profile's mapping once. Pro is not a reason to use Astra for routine tasks. Explain a lower-effort quality tradeoff; if quality fails, surface the need for a stronger route.
-7. Compare models at the same effective effort before lowering effort. Evaluate correctness, time to a usable result, usage and repair work on representative tasks. Estimates are not guarantees.
-
-User experience with 6.1 Sol is valid task-specific evidence for retaining it, not proof of a universal price advantage. Official usage estimates and launch guidance can favor 6.2; neither replaces checking the user's own task and fixed settings.
-
-## Naming and compatibility
-
-`model-router-20` and `profiles/20-usd` are historical identifiers retained so existing installers/updaters work. They are not user-facing subscription choices. Show ChatGPT Plus / ChatGPT Pro, not price bands or assumed allowance multipliers. Changing the GitHub project title must not break the stable repository URL used by old updaters.
-
-Pro tiers verified 2026-11-24: [official Pro 100 / Pro 200 / Pro 500](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers). Different allowance and speed eligibility do not justify changing speed or inventing a task-count multiplier.
+Sources: [Codex pricing](https://learn.chatgpt.com/docs/pricing), [included Astra usage](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), [GPT-6.2 Sol release](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [GPT-6.3 Astra release](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra).

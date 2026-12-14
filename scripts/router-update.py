@@ -21,7 +21,8 @@ import urllib.request
 import uuid
 import zipfile
 
-REPO = "alanliuc-a11y/codex-model-router-gpt-6-1"
+REPO = "alanliuc-a11y/codex-model-router"
+LEGACY_REPO = "alanliuc-a11y/codex-model-router-gpt-6-1"
 RELEASES = f"https://github.com/{REPO}/releases"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 OWNER = "model-router-updates"
@@ -83,7 +84,8 @@ def no_links(path):
 
 
 def validate_manifest(data, profile=None, expected=None):
-    if not isinstance(data, dict) or data.get("schema") != 1 or data.get("repository") != REPO:
+    allowed = (REPO,) if expected else (REPO, LEGACY_REPO)
+    if not isinstance(data, dict) or data.get("schema") != 1 or data.get("repository") not in allowed:
         raise UpdateError("Invalid package manifest or repository.")
     version(data.get("version"))
     name = data.get("profile")
@@ -488,11 +490,20 @@ def main():
     parser.add_argument("--confirm", action="store_true", help="User explicitly authorized this update")
     parser.add_argument("--confirmed", action="store_true", help="A pending task was explicitly confirmed")
     parser.add_argument("--language", choices=["zh", "en"], default="en")
+    parser.add_argument("--migrate-profile", choices=PROFILES,
+                        help="Use this release's updater to migrate an installed profile from the former repository")
     args = parser.parse_args()
+    if args.migrate_profile and (args.command != "update" or not args.confirm):
+        parser.error("--migrate-profile requires update --confirm")
     quiet = args.command in ("hook", "refresh-hook")
     try:
         root = Path(__file__).resolve().parent.parent
         home = managed_home(args.codex_home)
+        if args.migrate_profile:
+            root = safe_child(home, "skills/" + args.migrate_profile)
+            installed = load_package(root)
+            if installed["profile"] != args.migrate_profile or installed["repository"] != LEGACY_REPO:
+                raise UpdateError("Select an existing installation from the former repository.")
         if quiet:
             hook(root, home, args.command == "refresh-hook")
             return 0

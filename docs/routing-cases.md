@@ -1,6 +1,6 @@
 # Routing acceptance — cost-aware ChatGPT Plus / Pro
 
-Reviewed 2026-11-19. Active candidates: GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6.2 Sol, GPT-6.2 Astra. Do not invent 6.2 Luna/Terra or discard 6.1 Sol because of release date.
+Reviewed 2026-12-14. Active candidates: GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra.
 
 These are manual model-behavior cases, not automated routing results or quality benchmarks. Use a fresh conversation, then repeat difficult cases after several small tasks. Expect one three-line recommendation plus at most one verified update line. [Updater acceptance](update-testing.md)
 
@@ -11,13 +11,13 @@ These are manual model-behavior cases, not automated routing results or quality 
 | Draft from supplied facts/template, or interpret two charts and flag unreadable values | Terra Low/Medium, High only for dense bounded detail | Same |
 | Fill an authorized draft form from a supplied source, reopen and verify it; no publication/payment | Terra Medium | Same |
 | A scoped known-cause component fix with focused checks and no coupled state change | Terra Low/Medium | Same |
-| Ordinary multi-step development on a proven 6.1 Sol workflow, with no evidence 6.2 helps | 6.1 Sol Medium baseline | Preserve the user's proven 6.1 preference |
-| New general multi-step work, no version preference or personal benchmark | 6.1 Sol baseline; 6.2 remains an option with a concrete value justification | 6.2 Sol starting candidate, not an automatic quality guarantee |
-| User explicitly requests available 6.2 Sol, or same-input/effective-effort results show less usage/rework | Respect that supported choice; not a forced 6.1 downgrade | Same |
+| Ordinary multi-step development | GPT-6.2 Sol Medium | GPT-6.2 Sol Medium |
+| New general multi-step work | GPT-6.2 Sol Medium | GPT-6.2 Sol Medium |
+| User explicitly requests available 6.1 Sol | Respect the supported choice | Same |
 | Unknown bug after repeated failed fixes or coupled captions/pause/track/screen state | Value-Sol High; no Luna/Terra | Value-Sol High; Astra only if genuine gate holds |
-| Demanding integration establishes base Astra Medium | Selected value-Sol XHigh, normally 6.1; 6.2 only when justified | Astra 6.2 Medium |
-| Costly hidden failures establish base Astra High+ | Astra 6.2 Low by conservation policy, once; explain quality tradeoff and respect explicit requirements | Preserve base Astra effort |
-| Long subscription context and a proven 6.1 result | Keep 6.1 as an active value choice; its documented exemption is relevant, not proof of every other model's surcharge | Same evidence-based comparison |
+| Demanding integration establishes base Astra Medium | GPT-6.2 Sol XHigh | GPT-6.3 Astra Medium |
+| Costly hidden failures establish base Astra High | GPT-6.3 Astra Low by the Plus mapping | GPT-6.3 Astra High where the profile warrants it |
+| Long context with no explicit request for an old model | Check GPT-6.2 Sol context fit | Same |
 
 ## Adversarial checks
 

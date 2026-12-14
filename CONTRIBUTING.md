@@ -1,6 +1,6 @@
 # Contributing
 
-Codex Model Router v1.6.0 supports Plus / Pro 100 / Pro 200 / Pro 500 project strategies and legacy generic Pro compatibility with cost-aware candidates: GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra.
+Codex Model Router v1.7.0 supports Plus / Pro 100 / Pro 200 / Pro 500 project strategies and legacy generic Pro compatibility with cost-aware candidates: GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra.
 
 Keep model capability, effort, subscription allowance, purchased-credit rates and API billing separate. Refresh official model/pricing evidence before changing rates or entitlements. Do not retire 6.1 Sol just because a newer model launched; compare total quality, usage, context and rework.
 

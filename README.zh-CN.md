@@ -1,41 +1,37 @@
-# Codex 模型路由器：GPT-6.2、四档订阅策略与每日更新检查
+# Codex 模型路由器｜Codex Model Router
 
 [英文说明](README.md) | **中文说明**
 
-[![许可证：MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE) [![最新版本](https://img.shields.io/github/v/release/alanliuc-a11y/codex-model-router-gpt-6-1?display_name=tag&color=06b6d4)](https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1/releases)
+[![许可证：MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE) [![最新版本](https://img.shields.io/github/v/release/alanliuc-a11y/codex-model-router?display_name=tag&color=06b6d4)](https://github.com/alanliuc-a11y/codex-model-router/releases)
 
 任务开始前，先推荐够用的模型和推理强度。你自己选好组合，再输入「执行」继续。不会暗中换模型，不改速度，也不保证固定的令牌节省比例。
 
-## 1.6.0：执行后检查更新，不用找后台脚本设置
+## 支持 GPT-6.3 Astra 和 GPT-6.2 Sol
 
-候选模型为 **GPT-6 Luna、GPT-6.1 Terra、GPT-6.1 Sol、GPT-6.2 Sol 和 GPT-6.2 Astra**。6.1 Sol 仍是正常的性价比候选，不再因为新版发布就被降为旧版兜底。
-
-按质量、可用模型、上下文、推理消耗及返工综合选择。**ChatGPT Plus** 策略保留已经验证好用的 6.1 Sol 基线；**Pro 100** 同样偏重性价比；**Pro 200 / Pro 500** 可以先评估 6.2 Sol，但仍保留 6.1 的经验优势。这是项目策略，不是官方路由算法。
-
-官方基准积分单价中，6.1 Sol 与 6.2 Sol 相同，不能直接说谁完成整个任务一定更便宜。官方还明确说明：6.1 Sol 的订阅用量没有长上下文附加费。订阅额度、额外积分和接口账单要分开判断。[官方计费资料](https://learn.chatgpt.com/docs/pricing)，核对日期为 2026 年 11 月 19 日。
+日常多步骤任务推荐 **GPT-6.2 Sol**，困难任务评估 **GPT-6.3 Astra**。机械任务和边界清楚的工作分别由 **GPT-6 Luna** 和 **GPT-6.1 Terra** 覆盖。较早的 Sol 6.1 和 Astra 6.2 只在你明确指定且客户端可选时使用。[官方模型说明](https://learn.chatgpt.com/docs/models)
 
 ## 第一步：把仓库地址发给 Codex 安装
 
 复制下面整段话发给 Codex：
 
 ```text
-请安装 https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1 的 v1.6.0。先读 INSTALL.md，安装前让我点击选择 Plus / Pro 100 / Pro 200 / Pro 500，再安装对应策略。保留其他配置和现有更新提醒设置。
+请安装 https://github.com/alanliuc-a11y/codex-model-router 的 v1.7.0。先读 INSTALL.md，安装前让我点击选择 Plus / Pro 100 / Pro 200 / Pro 500，再安装对应策略。保留其他配置和现有更新提醒设置。
 ```
 
 点击一次自己的订阅，安装后就记住对应策略，不用手打订阅名称。按钮需要客户端提供原生选择工具；不支持时暂停并说明原因。仓库说明不能强制所有客户端弹出按钮。安装指令已明确订阅时不再重复问。其他订阅或接口密钥计费暂不在这四项安装范围内。
 
 | 选择 | 安装路径 | 策略 |
 | --- | --- | --- |
-| Plus | profiles/20-usd | 保留 6.1 Sol 性价比基线及现有节省规则 |
-| Pro 100 | profiles/pro-100 | 偏重 6.1 Sol 性价比，困难任务可直接选 Astra 的够用强度 |
-| Pro 200 | profiles/pro-200 | 6.2 Sol 均衡策略，困难整合任务评估 Astra 中或高 |
-| Pro 500 | profiles/pro-500 | 困难任务优先减少返工，昂贵整合选 Astra 高，极高仅用于特殊深度 |
+| Plus | profiles/20-usd | 默认 6.2 Sol，沿用 Astra 推理强度转换 |
+| Pro 100 | profiles/pro-100 | 默认 6.2 Sol，Astra 采用够用的推理强度 |
+| Pro 200 | profiles/pro-200 | 默认 6.2 Sol，困难整合评估 Astra 中或高 |
+| Pro 500 | profiles/pro-500 | 默认 6.2 Sol，返工代价高的整合优先评估 Astra 高 |
 
-四档都保留简单任务和有界任务的判断门槛，保留 6.1 Sol 及用户明确选择，不改速度。策略为项目设计，不保证固定额度或节省比例。根目录旧通用 Pro 只为老用户同策略升级保留，不能从它推断具体 Pro 档位。见[安装流程](INSTALL.md)。
+Astra 仍按任务复杂度和客户端可用性推荐。根目录旧通用 Pro 保留给已有该策略的用户。[安装流程](INSTALL.md)
 
 ### 手动下载安装
 
-下载 [1.6.0 压缩包](https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1/archive/refs/tags/v1.6.0.zip)。按上表选择路径，安装到 `<CODEX_HOME>/skills/` 下清单指定名称的文件夹，只保留一个活动路由器。
+下载 [1.7.0 压缩包](https://github.com/alanliuc-a11y/codex-model-router/archive/refs/tags/v1.7.0.zip)。按上表选择路径，安装到 `<CODEX_HOME>/skills/` 下清单指定名称的文件夹，只保留一个活动路由器。
 
 `SKILL.md`、`GLOBAL-ROUTING.md`、`version.json`、`agents/`、`references/` 和 `scripts/` 必须放在一起。已有安装先备份到技能目录外，只保留一个策略。
 
@@ -69,8 +65,8 @@ sh ./scripts/global-routing.sh
 Plus 策略示例：
 
 ```text
-模型：GPT-6.1 Sol；推理强度：中
-原因：任务需要多步修改，先沿用已验证的性价比方案。
+模型：GPT-6.2 Sol；推理强度：中
+原因：任务需要多步修改，并核对改动结果。
 操作：在模型选择器中选择模型和推理强度，然后发送“执行”。
 ```
 
@@ -83,10 +79,10 @@ Plus 策略示例：
 | 规则明确的机械提取、表格整理或精确替换 | GPT-6 Luna | 轻或中 |
 | 范围明确的资料写作、图表与界面解读、明确的软件操作或可检查的已知修复 | GPT-6.1 Terra | 中；判断少时用轻 |
 | 细节密集但边界明确的视觉工作 | GPT-6.1 Terra | 高 |
-| 多步开发、资料整合及超出 Terra 边界的工作 | 6.1 或 6.2 Sol | 中；明确且容易验证时可用轻 |
-| 功能联动、未知或反复失败的缺陷、跨系统追查原因 | 6.1 或 6.2 Sol | 高 |
-| 特别困难的单一领域或相互影响的多种原因 | 6.1 或 6.2 Sol | 极高 |
-| 真正困难的整合、协调或隐蔽错误代价高的任务 | GPT-6.2 Astra | 轻或中；高风险、难验证时用高 |
+| 多步开发、资料整合及超出 Terra 边界的工作 | GPT-6.2 Sol | 中；明确且容易验证时可用轻 |
+| 功能联动、未知或反复失败的缺陷、跨系统追查原因 | GPT-6.2 Sol | 高 |
+| 特别困难的单一领域或相互影响的多种原因 | GPT-6.2 Sol | 极高 |
+| 真正困难的整合、协调或隐蔽错误代价高的任务 | GPT-6.3 Astra | 轻或中；高风险、难验证时用高 |
 
 这些起点是项目策略，不是官方默认值或能力等价表。Luna 要求任务单一明确、不需要调查设计、容易验证。Terra 不负责反复失败、状态或权限联动、证据冲突及隐蔽错误代价高的工作；第一步看截图不代表整个复杂任务适合 Terra。
 
@@ -94,30 +90,30 @@ Astra 需要至少两个真实复杂信号，同时存在困难协调、长链�
 
 ### 四个订阅策略的区别
 
-以安装步骤中的四档表格为准。Plus 保留现有节省转换；Pro 100 保留 6.1 Sol 性价比基线；Pro 200 均衡评估 6.2 Sol 和困难整合；Pro 500 对昂贵整合任务优先减少返工。三种 Pro 均可在复杂度门槛成立时直接推荐 Astra，不执行 Plus 转换。旧通用 Pro 仅保留老用户升级兼容。
+四档日常工作统一选 6.2 Sol。Plus 将 Astra 轻或中转换成 6.2 Sol 极高，将 Astra 高及以上的常规推理档转换成 6.3 Astra 轻。三档 Pro 按任务难度评估 Astra 推理强度。用户明确指定且客户端支持时，优先采用用户选择。
 
 ### 可用选项与上下文
 
-本次核对的本机目录中，五个模型都有轻至最大，除 Luna 外另有超强；仍以实际选择器为准。不能把接口支持当成客户端可选项，也不能推荐本机未列出的无推理选项。超强可能委派任务，可用不等于已经得到授权。速度不动。
+核对的 Codex 模型目录提供轻至最大，除 Luna 外也提供超强。使用可能委派任务的超强，需要确认用户授权。6.3 Astra 的持续模式可能消耗显著更多令牌，仅在用户明确要求且客户端支持时考虑。
 
-官方列出的 Codex 默认上下文：6.2 Astra 二十七万二千个令牌，6.2 Sol 五十万个令牌，不等于模型或接口上限。材料长不自动代表应该用 Astra；应检查容量和计费，不悄悄丢资料或改设置。Terra 已核实的命令行最低版本仍为 0.159.0，不能拿它推断 6.2 的最低版本或账号权限。[模型与上下文](https://learn.chatgpt.com/docs/models)、[6.2 推理建议](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+Codex 默认上下文为 Astra 6.3 的 272,000 个令牌和 Sol 6.2 的 500,000 个令牌。使用 ChatGPT 登录命令行客户端时，Astra 6.3 需 0.177.1 或更高版本，Sol 6.2 需 0.166.0 或更高版本。以实际选择器为准。[模型与上下文](https://learn.chatgpt.com/docs/models) · [命令行兼容说明](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
 
 ## 更新：说一句话即可，不用找设置
 
-**从 v1.6.0 开始，每隔至少二十四小时，在首次确认执行任务后检查一次稳定新版。** 任务照常完成，有新版就在答复末尾提醒。之后的已确认任务只检查本地时间记录，不重复联网。确认执行前不检查，软件闲置时也不检查；这是模型按指令调用，不是系统定时推送，会有少量本地工具开销，普通工具及网络权限要求仍然适用。检查失败不影响任务，也不代表已经是最新版。
+**从 v1.7.0 开始，每隔至少二十四小时，在首次确认执行任务后检查一次稳定新版。** 任务照常完成，有新版就在答复末尾提醒。之后的已确认任务只检查本地时间记录，不重复联网。确认执行前不检查，软件闲置时也不检查；这是模型按指令调用，不是系统定时推送，会有少量本地工具开销，普通工具及网络权限要求仍然适用。检查失败不影响任务，也不代表已经是最新版。
 
 直接在 Codex 对话里输入：
 
 - 「检查路由器更新」：立即检查，不升级。
 - 「更新路由器」：授权备份后升级，保留原订阅策略。
 
-旧版需要先升级一次才能获得新功能。也可以发送：
+如果已安装的旧版仍指向原仓库，发送下面这句话完成一次迁移：
 
 ```text
-请将本机模型路由器升级到 v1.6.0，使用已有更新器和可用运行环境，备份并校验。保留当前订阅策略、其他配置和原有后台提醒状态，不另外改变模型选择规则和速度。
+请将本机模型路由器迁移到 https://github.com/alanliuc-a11y/codex-model-router。按仓库 references/updating.md 的一次性迁移说明操作，保留当前订阅档位、其他配置和后台提醒状态，备份并校验。
 ```
 
-默认功能不要求审核后台脚本。原有后台提前提醒仍可选；找不到审核入口不影响新的执行后检查。用户明确要求关闭每日检查时应尊重。仓库发布不会自动升级维护者本机，验收只使用隔离目录。
+旧版更新器会检查原仓库地址，可能无法接受跳转后的发布链接。迁移用官方发布压缩包里的新版更新器完成，之后可以继续使用原来的检查和更新指令。[迁移说明](references/updating.md#one-time-migration-after-the-repository-rename)
 
 更新会校验下载、保留完整备份并恢复可捕获的安装失败。文件校验不是独立安全签名；突然退出或恢复时无法写入，可能仍需人工处理。自定义过的技能文件或 Git 克隆目录应手动升级。[测试与恢复](docs/update-testing.zh-CN.md)
 
@@ -142,4 +138,4 @@ Astra 需要至少两个真实复杂信号，同时存在困难协调、长链�
 
 见[更新记录](CHANGELOG.md)、[贡献说明](CONTRIBUTING.md)、[更新验收](docs/update-testing.zh-CN.md)和 [MIT 许可证](LICENSE)。
 
-搜索关键词：节省 Codex 令牌、节省 token、GPT-6.2 Sol、GPT-6.2 Astra、GPT-6.1 Sol 性价比、ChatGPT Plus、ChatGPT Pro、模型路由、推理强度、更新提醒。
+搜索关键词：节省 Codex 令牌、节省 token、GPT-6.2 Sol、GPT-6.3 Astra、ChatGPT Plus、ChatGPT Pro、模型路由、推理强度、更新提醒。

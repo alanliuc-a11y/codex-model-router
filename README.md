@@ -1,41 +1,37 @@
-# Codex Model Router: GPT-6.2, four subscription strategies and daily update checks
+# Codex Model Router
 
 **English** | [Chinese guide](README.zh-CN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/alanliuc-a11y/codex-model-router-gpt-6-1?display_name=tag&color=06b6d4)](https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7c3aed.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/alanliuc-a11y/codex-model-router?display_name=tag&color=06b6d4)](https://github.com/alanliuc-a11y/codex-model-router/releases)
 
 Choose a capable model and reasoning effort before work begins. Select the recommendation yourself, then send `go`. The router does not silently switch models, change speed settings or guarantee fixed token savings.
 
-## v1.6.0: update checks without hook setup
+## GPT-6.3 Astra and GPT-6.2 Sol
 
-Candidates: **GPT-6 Luna, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6.2 Sol and GPT-6.2 Astra**. GPT-6.1 Sol remains an active value choice, not an obsolete fallback. Luna and Terra keep their verified versions.
-
-Choose by quality, real availability, context, effort and rework. The **ChatGPT Plus** strategy retains a proven 6.1 Sol baseline; the **ChatGPT Pro 100** favors the proven 6.1 Sol baseline; **Pro 200 / Pro 500** consider 6.2 Sol first but retain 6.1 for value or preference. These are project policies, not official OpenAI routing algorithms.
-
-The official Standard-speed credit rates for Sol 6.1 and 6.2 match. Neither is automatically cheaper per completed task. Official subscription guidance also expressly exempts 6.1 Sol from long-context surcharge. Check your actual allowance and fixed mode; do not convert API prices into included tasks. [Official pricing](https://learn.chatgpt.com/docs/pricing), reviewed November 19, 2026.
+The router recommends **GPT-6.2 Sol** for ordinary multi-step work and **GPT-6.3 Astra** for demanding work. **GPT-6 Luna** covers mechanical tasks and **GPT-6.1 Terra** covers clearly bounded work. The earlier Sol 6.1 and Astra 6.2 are available on explicit request if supported by the picker. [Official model guidance](https://learn.chatgpt.com/docs/models)
 
 ## Step 1 — Paste the repository link and install
 
 Send this to Codex:
 
 ```text
-Install https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1 at v1.6.0. Read INSTALL.md first and ask me to click Plus / Pro 100 / Pro 200 / Pro 500 before installing. Preserve unrelated settings and the current reminder preference.
+Install https://github.com/alanliuc-a11y/codex-model-router at v1.7.0. Read INSTALL.md first and ask me to click Plus / Pro 100 / Pro 200 / Pro 500 before installing. Preserve unrelated settings and the current reminder preference.
 ```
 
 Click your subscription once; the chosen skill package remembers the strategy. Do not type a plan name. Native choice controls require a supported host tool; if unavailable, installation pauses and explains why. A README link alone cannot force a client dialog. A plan explicitly supplied with the install request skips the question. Other plans/API-key billing are not supported by this four-option installer.
 
 | Choice | Package path | Strategy |
 | --- | --- | --- |
-| Plus | profiles/20-usd | Proven 6.1 Sol baseline; existing Astra conservation mapping |
-| Pro 100 | profiles/pro-100 | Proven 6.1 Sol value; direct Astra when genuinely needed, lowest adequate effort |
-| Pro 200 | profiles/pro-200 | 6.2 Sol balance; Astra Medium/High for demanding integration |
-| Pro 500 | profiles/pro-500 | Difficult-work quality first; Astra High for costly integration, XHigh exceptionally |
+| Plus | profiles/20-usd | GPT-6.2 Sol default. Apply the existing Astra effort mapping |
+| Pro 100 | profiles/pro-100 | GPT-6.2 Sol default. Astra at the lowest adequate effort |
+| Pro 200 | profiles/pro-200 | GPT-6.2 Sol default. Astra Medium/High for demanding integration |
+| Pro 500 | profiles/pro-500 | GPT-6.2 Sol default. Astra High when costly rework merits it |
 
-All preserve Luna/Terra eligibility, supported explicit choices and 6.1 Sol value. These are project strategies, not guaranteed official quotas. Speed is never changed. Legacy generic Pro at the repository root remains only for existing same-profile updates; do not infer its Pro tier. [Install details](INSTALL.md).
+Astra use depends on task complexity and client availability. The legacy root package preserves existing generic Pro installations. [Install details](INSTALL.md)
 
 ### Download manually
 
-Download the [v1.6.0 ZIP](https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1/archive/refs/tags/v1.6.0.zip). Use the selected path above; install it under its manifest profile name in `<CODEX_HOME>/skills/`. Keep only one active router.
+Download the [v1.7.0 ZIP](https://github.com/alanliuc-a11y/codex-model-router/archive/refs/tags/v1.7.0.zip). Use the selected path above; install it under its manifest profile name in `<CODEX_HOME>/skills/`. Keep only one active router.
 
 Keep `SKILL.md`, `GLOBAL-ROUTING.md`, `version.json`, `agents/`, `references/` and `scripts/` together. Back up an existing install outside skill discovery first. Install only one strategy.
 
@@ -69,8 +65,8 @@ After installation and global setup, **type normally without a prefix on every m
 Example for the Plus strategy:
 
 ```text
-Model: GPT-6.1 Sol; reasoning effort: Medium
-Reason: This multi-step change can stay on the proven value baseline.
+Model: GPT-6.2 Sol; reasoning effort: Medium
+Reason: This task needs coordinated changes and a verification pass.
 Action: Choose the model and reasoning effort in the model picker, then send "go".
 ```
 
@@ -83,10 +79,10 @@ Use `$model-router-20` or `$model-router`, matching the install, only to force r
 | Mechanical extraction or an exact transformation | GPT-6 Luna | Low/Medium |
 | Bounded source-grounded writing, charts/screens, defined app flow or scoped known-cause fix with concrete checks | GPT-6.1 Terra | Medium; Low for modest judgment |
 | Dense but bounded visual detail | GPT-6.1 Terra | High |
-| Everyday multi-step work, synthesis and code changes beyond Terra's gate | Value-Sol: 6.1 or 6.2 | Medium; Low for explicit modest work |
-| Coupled features, ambiguity, unknown/repeated bugs or tracing a cause across systems | Value-Sol: 6.1 or 6.2 | High |
-| Exceptional single-domain depth or interacting causes | Value-Sol: 6.1 or 6.2 | XHigh |
-| Genuinely demanding integration/coordination or costly hidden failures | GPT-6.2 Astra | Low/Medium; High for weak validation/high stakes |
+| Everyday multi-step work, synthesis and code changes beyond Terra's gate | GPT-6.2 Sol | Medium; Low for explicit modest work |
+| Coupled features, ambiguity, unknown/repeated bugs or tracing a cause across systems | GPT-6.2 Sol | High |
+| Exceptional single-domain depth or interacting causes | GPT-6.2 Sol | XHigh |
+| Genuinely demanding integration/coordination or costly hidden failures | GPT-6.3 Astra | Low/Medium; High for weak validation/high stakes |
 
 These are project starting points, not official defaults or measured equivalences. Luna needs one narrow explicit outcome, no investigation/design or coupled changes, and cheap direct checks. Terra excludes repeated unknown bugs, coupled lifecycle/role/permission/data-flow changes, conflicting evidence and costly hidden failures. A screenshot as step one does not make the whole task a Terra task.
 
@@ -98,24 +94,26 @@ Use the four-strategy installation table above. Each chosen package contains its
 
 ### Availability and context
 
-The reviewed local catalog lists Low through Max on all five and Ultra except Luna; it does not prove a user's picker. None/Minimal are not reviewed Codex choices even if an API supports them. Ultra may delegate, so availability is not authorization. Speed settings stay unchanged.
+The reviewed Codex catalog includes Low through Max on the four active models. Ultra is available on Terra, Sol and Astra where supported and requires delegation authorization. Persistent on GPT-6.3 Astra is reserved for explicit requests and can consume substantially more tokens.
 
-Codex documents default context of 272,000 tokens for 6.2 Astra and 500,000 for 6.2 Sol, separate from model/API capacities. Long input alone does not justify Astra; check fit and billing without changing settings or silently dropping sources. Terra's documented CLI minimum remains 0.159.0; do not assume 6.2 access from that minimum. [Official model/context guidance](https://learn.chatgpt.com/docs/models), [6.2 effort guidance](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+Codex defaults are 272,000 tokens for GPT-6.3 Astra and 500,000 for GPT-6.2 Sol. With ChatGPT sign-in, Astra 6.3 requires CLI 0.177.1 or later and Sol 6.2 requires 0.166.0 or later. Check the actual picker. [Model guidance](https://learn.chatgpt.com/docs/models) · [CLI compatibility](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
 
 ## Updates — one sentence, no settings hunt
 
-**From v1.6.0, the first confirmed task when a 24-hour check is due checks for a stable release.** Finish your task normally; a verified update notice appears at the end. Later accepted tasks reuse the local daily guard. No check happens before task confirmation or while the app is idle. This is model-invoked and has a small local-tool overhead; ordinary tool/network approvals still apply. Failed checks stay quiet and do not block work.
+**From v1.7.0, the first confirmed task when a 24-hour check is due checks for a stable release.** Finish your task normally; a verified update notice appears at the end. Later accepted tasks reuse the local daily guard. No check happens before task confirmation or while the app is idle. This is model-invoked and has a small local-tool overhead; ordinary tool/network approvals still apply. Failed checks stay quiet and do not block work.
 
 You can also send:
 
 - `check router update` — check now, without upgrading.
 - `update router` — authorize a backup-first, same-strategy upgrade.
 
+If your installed version still points at the former repository, send this one-time migration request:
+
 ```text
-Update my installed Model Router to v1.6.0, preserve my subscription strategy, other settings and background-reminder preference. Use the existing updater and runtime, verify hashes and keep a backup. Do not change model routing policy or speed beyond the published same-profile update.
+Migrate my installed Codex Model Router to https://github.com/alanliuc-a11y/codex-model-router. Follow the one-time migration in references/updating.md. Keep my existing subscription profile, unrelated settings and background reminders. Back up and verify the installation.
 ```
 
-Publishing GitHub changes does not upgrade the maintainer's local install. Old versions need an explicit update once to gain this feature. Respect a request to turn off daily checks. Background pre-routing reminders remain optional; absent hook controls do not prevent this new default. [Update details](references/updating.md)
+Older updaters can reject the redirected release URL. The migration uses the updater in the official tagged archive. After that, the usual update commands use the new URL. [Migration instructions](references/updating.md#one-time-migration-after-the-repository-rename)
 
 Updates stage and verify the selected package, retain complete backups and roll back caught replacement failures. Hashes detect damage, not a compromised repository. Crashes or failed restoration may require manual recovery. Customized package files/Git checkouts require manual upgrades. [Testing and recovery](docs/update-testing.md)
 
@@ -141,4 +139,4 @@ Run `python -m unittest discover -s tests -v`. The Skill Creator's `quick_valida
 
 See [changelog](CHANGELOG.md), [contribution guide](CONTRIBUTING.md), [update acceptance](docs/update-testing.md) and the [MIT license](LICENSE).
 
-Search terms: save Codex tokens · GPT-6.2 Sol · GPT-6.2 Astra · GPT-6.1 Sol value · ChatGPT Plus · ChatGPT Pro · model routing · reasoning effort · update reminders.
+Search terms: save Codex tokens · GPT-6.2 Sol · GPT-6.3 Astra · ChatGPT Plus · ChatGPT Pro · model routing · reasoning effort · update reminders.

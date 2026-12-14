@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "version": "1.6.0",
-  "repository": "alanliuc-a11y/codex-model-router-gpt-6-1",
+  "version": "1.7.0",
+  "repository": "alanliuc-a11y/codex-model-router",
   "profile": "model-router",
   "source_path": ".",
   "files": {
-    "SKILL.md": "8fafabb623901bf6415d75011219d52b8fd04d5cef029dcda4a3272b83b1628a",
-    "GLOBAL-ROUTING.md": "c6e25d08bcd1444ee88df8df1a3e6e7f1173d9f257d750eaa2651bc5156d5479",
+    "SKILL.md": "a650ceced066c856d66449c4b77e996a17f7a2596eb5878ed8b9bb2d8cb878ac",
+    "GLOBAL-ROUTING.md": "d5f402ad293a64677f448bbcf0194ed7841079af98b09b6915912a34489a89b7",
     "agents/openai.yaml": "d54e1af8d0608ecfcae7063484ed039797bc4389df98ef2931dd417f5c4bf3e8",
     "scripts/global-routing.ps1": "5190e310ee2e204518c2d6f65a80f8759250e779ec05427fcd698dc179f96dc7",
     "scripts/global-routing.sh": "ba7e5bf0a3d2eba94e618e1753e34ffe27a7c0d7d13499a5221d6ead564bec00",
-    "scripts/router-update.py": "1f323e79734aa0074a10b7eac9e9ff879165236b046ef281b4f836ef22e612fb",
-    "references/updating.md": "528fedaa5be3e28534fbfac9a6ee85331f68aadef5e1fa17299fb35427e599cc",
-    "references/pricing-policy.md": "a52499be9bed8d62917dcb5ab8d7d210244144b142732a19dade4dd579f4fc27",
-    "references/installation.md": "9802482a0bed14047ee56985a39aa9fcbd3ba968b9d9b234e7b86313adfd3453"
+    "scripts/router-update.py": "ed84eb3afc665fad00f5c83b158375145ea1fef6e50073bf789c473b715de31d",
+    "references/updating.md": "5448056efc9ca4ffad459a324d0ef4b7d16fb020bcaadc13b2aa4c4ac7a3e446",
+    "references/pricing-policy.md": "c622ba5032404878d995fe2792e2c9179c788f6c08cd6c24993a1fea4d87ea77",
+    "references/installation.md": "dac2cf479039ad0047c036b24dad70c31073f1d3e4095347d0a1286839f53801"
   }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.7.0 — 2026-12-14
+
+- Adopt GPT-6.3 Astra for demanding work and GPT-6.2 Sol as the default Sol in every profile.
+- Use the stable repository name `codex-model-router` and document a backup-first migration for old installations.
+
+
 ## v1.6.0 — 2026-11-29
 
 Default model-invoked daily check after task confirmation; verified notice at completion, no hooks setup required. Quiet failures, rolling-day shared throttling, unchanged subscription strategies, optional background reminders preserved. See docs/releases/v1.6.0.md.
