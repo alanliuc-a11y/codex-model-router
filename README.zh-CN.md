@@ -107,13 +107,15 @@ Codex 默认上下文为 Astra 6.3 的 272,000 个令牌和 Sol 6.2 的 500,000 
 - 「检查路由器更新」：立即检查，不升级。
 - 「更新路由器」：授权备份后升级，保留原订阅策略。
 
-如果已安装的旧版仍指向原仓库，发送下面这句话完成一次迁移：
+如果旧版仍从原仓库检查更新，看到 Codex 对话里的新版提醒后，直接复制并发送「更新路由器」。[过渡版本](https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1/releases/tag/v1.7.0)会保留订阅档位，并把后续更新检查切到正式仓库。提醒时间取决于本机旧版何时再次检查。
+
+如果本机旧版更新器无法运行，可复制下面这句完成迁移：
 
 ```text
 请将本机模型路由器迁移到 https://github.com/alanliuc-a11y/codex-model-router。按仓库 references/updating.md 的一次性迁移说明操作，保留当前订阅档位、其他配置和后台提醒状态，备份并校验。
 ```
 
-旧版更新器会检查原仓库地址，可能无法接受跳转后的发布链接。迁移用官方发布压缩包里的新版更新器完成，之后可以继续使用原来的检查和更新指令。[迁移说明](references/updating.md#one-time-migration-after-the-repository-rename)
+这条备用途径使用正式发布压缩包里的新版更新器。完成后可以继续使用原来的检查和更新指令。[迁移说明](references/updating.md#one-time-migration-after-the-repository-rename)
 
 更新会校验下载、保留完整备份并恢复可捕获的安装失败。文件校验不是独立安全签名；突然退出或恢复时无法写入，可能仍需人工处理。自定义过的技能文件或 Git 克隆目录应手动升级。[测试与恢复](docs/update-testing.zh-CN.md)
 

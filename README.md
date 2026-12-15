@@ -107,13 +107,15 @@ You can also send:
 - `check router update` — check now, without upgrading.
 - `update router` — authorize a backup-first, same-strategy upgrade.
 
-If your installed version still points at the former repository, send this one-time migration request:
+If your installed version still checks the former repository, send `update router` when Codex shows the usual update notice. The [compatibility release](https://github.com/alanliuc-a11y/codex-model-router-gpt-6-1/releases/tag/v1.7.0) keeps your subscription profile and moves future checks to this repository. Detection follows the installed version's check schedule.
+
+If the old updater cannot run, use this one-time migration request:
 
 ```text
 Migrate my installed Codex Model Router to https://github.com/alanliuc-a11y/codex-model-router. Follow the one-time migration in references/updating.md. Keep my existing subscription profile, unrelated settings and background reminders. Back up and verify the installation.
 ```
 
-Older updaters can reject the redirected release URL. The migration uses the updater in the official tagged archive. After that, the usual update commands use the new URL. [Migration instructions](references/updating.md#one-time-migration-after-the-repository-rename)
+This fallback uses the updater from the official tagged archive. After migration, the usual update commands use this repository. [Migration instructions](references/updating.md#one-time-migration-after-the-repository-rename)
 
 Updates stage and verify the selected package, retain complete backups and roll back caught replacement failures. Hashes detect damage, not a compromised repository. Crashes or failed restoration may require manual recovery. Customized package files/Git checkouts require manual upgrades. [Testing and recovery](docs/update-testing.md)
 
